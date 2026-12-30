@@ -1,0 +1,19 @@
+body{font-family:Arial,sans-serif;margin:0;background:#f5f3ff;color:#222}
+header{background:#5b2dbd;color:white;padding:25px;text-align:center}
+nav{margin-top:18px}nav a{color:white;margin:0 15px;text-decoration:none;font-weight:bold}
+.container{max-width:1100px;margin:25px auto;padding:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
+.card,.chart,form,.result{background:white;padding:22px;border-radius:12px;
+box-shadow:0 3px 12px #ddd;margin-bottom:20px}
+.card h2{color:#6534c4}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.chart img{width:100%;border-radius:8px}
+form{display:grid;gap:12px}
+input,select{padding:12px;border:1px solid #ccc;border-radius:6px}
+button{padding:14px;background:#6534c4;color:white;border:0;border-radius:7px;
+font-size:16px;cursor:pointer}
+.result{border-left:5px solid #6534c4}
+table{width:100%;border-collapse:collapse;background:white}
+td,th{padding:12px;border:1px solid #ddd;text-align:left}
+th{background:#6534c4;color:white}
+footer{text-align:center;padding:25px;color:#555}

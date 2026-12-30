@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><head><title>Model Report</title>
+<link rel="stylesheet" href="/static/css/style.css"></head>
+<body><header><h1>Machine Learning Model Report</h1>
+<nav><a href="/">Dashboard</a></nav></header>
+<div class="container">
+<h2>Random Forest Classifier</h2>
+<p>Test accuracy: {{accuracy}}%</p>
+<h3>Feature Importance</h3>
+<table><tr><th>Feature</th><th>Importance</th></tr>
+{% for key,value in importance.items() %}
+<tr><td>{{key}}</td><td>{{"%.4f"|format(value)}}</td></tr>
+{% endfor %}
+</table>
+<p>The model estimates attendance risk from student profile attributes.
+The dataset is synthetic and intended for educational demonstration.</p>
+</div></body></html>

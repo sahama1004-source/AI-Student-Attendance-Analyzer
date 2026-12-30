@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Student Attendance Analyzer</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header>
+<h1>🎓 AI Student Attendance Analyzer</h1>
+<p>Attendance Analytics • Machine Learning • Student Risk Prediction</p>
+<nav>
+<a href="/">Dashboard</a>
+<a href="/students">Student Records</a>
+<a href="/report">Model Report</a>
+</nav>
+</header>
+
+<div class="container">
+<h2>Dashboard Overview</h2>
+<div class="cards">
+<div class="card"><h3>Total Students</h3><h2>{{ total }}</h2></div>
+<div class="card"><h3>Average Attendance</h3><h2>{{ average }}%</h2></div>
+<div class="card"><h3>At-Risk Students</h3><h2>{{ risk_count }}</h2></div>
+<div class="card"><h3>Model Accuracy</h3><h2>{{ accuracy }}%</h2></div>
+</div>
+
+<h2>Attendance Analytics</h2>
+<div class="charts">
+<div class="chart"><h3>Attendance Distribution</h3>
+<img src="/static/distribution.png"></div>
+<div class="chart"><h3>Daily Attendance Trend</h3>
+<img src="/static/daily_trend.png"></div>
+<div class="chart"><h3>Monthly Attendance Trend</h3>
+<img src="/static/monthly_trend.png"></div>
+</div>
+
+<h2>Predict Student Attendance Risk</h2>
+<form method="POST">
+<label>Year of Study</label>
+<select name="year" required>
+<option value="1">1</option><option value="2">2</option>
+<option value="3">3</option><option value="4">4</option>
+</select>
+
+<label>CGPA (0–10)</label>
+<input type="number" name="cgpa" min="0" max="10" step="0.01" required>
+
+<label>Distance from Campus (KM)</label>
+<input type="number" name="distance" min="0" max="100" step="0.1" required>
+
+<label>Current Attendance (%)</label>
+<input type="number" name="attendance" min="0" max="100" step="0.1" required>
+
+<label>Hostel Student</label>
+<select name="hostel"><option>Yes</option><option>No</option></select>
+
+<label>Part-Time Job</label>
+<select name="job"><option>Yes</option><option>No</option></select>
+
+<label>Extracurricular Activities</label>
+<select name="activities"><option>Yes</option><option>No</option></select>
+
+<button type="submit">Analyze Student Risk</button>
+</form>
+
+{% if prediction %}
+<div class="result">
+<h2>Prediction: {{ prediction }}</h2>
+<p>Risk Probability: {{ risk_probability }}%</p>
+<p><b>Recommendation:</b> {{ recommendation }}</p>
+</div>
+{% endif %}
+</div>
+<footer>Data Alcott Systems | AI- LT-009 | DAS016792</footer>
+</body>
+</html>

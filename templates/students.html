@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><title>Student Records</title>
+<link rel="stylesheet" href="/static/css/style.css"></head>
+<body><header><h1>Student Attendance Records</h1>
+<nav><a href="/">Dashboard</a></nav></header>
+<div class="container"><table><tr>
+<th>ID</th><th>Year</th><th>CGPA</th><th>Attendance %</th><th>Risk</th>
+</tr>
+{% for s in students %}
+<tr><td>{{s.Student_ID}}</td><td>{{s.Year}}</td><td>{{s.CGPA}}</td>
+<td>{{s.Attendance_Percentage}}</td>
+<td>{% if s.At_Risk == 1 %}At Risk{% else %}Low Risk{% endif %}</td></tr>
+{% endfor %}
+</table></div></body></html>
